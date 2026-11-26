@@ -1,19 +1,25 @@
-version: '3'
 services:
   app1:
     build: ./app1
+    expose:
+      - "8080"
     volumes:
       - ./storage:/storage:ro
+    restart: unless-stopped
 
   app2:
     build: ./app2
+    expose:
+      - "8080"
     volumes:
       - ./storage:/storage:ro
+    restart: unless-stopped
 
   nginx:
     build: ./nginx
     ports:
-    - "445:445"
+      - "443:443"
     depends_on:
       - app1
       - app2
+    restart: unless-stopped

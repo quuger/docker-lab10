@@ -1,17 +1,17 @@
 FROM python:3.12-alpine
 
-COPY ./requirements.txt /requirements.txt
+WORKDIR /app
 
-WORKDIR /
+COPY requirements.txt .
 
-RUN pip install -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
 
-COPY . /
+COPY app2.py .
 
-RUN adduser -S www
-
+# Запускаем приложение от непривилегированного пользователя.
+RUN adduser -D -H www
 USER www
 
-ENTRYPOINT [ "python3" ]
+EXPOSE 8080
 
-CMD [ "app1.py" ]
+CMD ["python", "app2.py"]
